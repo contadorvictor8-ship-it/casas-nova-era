@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Casas Nova Era</title>
+<meta name="theme-color" content="#e3eef9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b2c47" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Casas Nova Era">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho fixo azul-marinho, indicadores em grade, lista de casas em cartões (celular) / tabela (tela larga), fluxo documental por fase */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#eef2f6; --fg:#1b2733; --muted:#5b7083; --faint:#9aa8b6; --line:#dde4eb;
+  --brand:#0f3b5f; --brand-fg:#ffffff;
+  --blue:#1f6fb2; --blue-bg:#dbe9f7; --green:#2e8b57; --green-ink:#1e6b40; --green-bg:#d9f0e2;
+  --amber:#b06a00; --amber-bg:#fff1d1; --violet:#5a3fa8; --violet-bg:#efeaf8; --teal:#0f7a6b; --teal-bg:#d6efe9; --steel:#5d6b7b; --navy:#0f3b5f; --rose:#a33b5c;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1620; --surface:#16212d; --surface-2:#1d2a38; --fg:#e6edf3; --muted:#9db0c2; --faint:#61758a; --line:#2a3a4b;
+  --brand:#0b2c47; --brand-fg:#ffffff;
+  --blue:#6aaeea; --blue-bg:#1b3550; --green:#5cc28a; --green-ink:#7fd6a5; --green-bg:#173a29;
+  --amber:#f0b24a; --amber-bg:#3d2d10; --violet:#b9a4f2; --violet-bg:#2d2547; --teal:#56c4b2; --teal-bg:#123a35; --steel:#aab8c6; --navy:#9fc3ea; --rose:#f08aa8;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1620; --surface:#16212d; --surface-2:#1d2a38; --fg:#e6edf3; --muted:#9db0c2; --faint:#61758a; --line:#2a3a4b;
+  --brand:#0b2c47; --brand-fg:#ffffff;
+  --blue:#6aaeea; --blue-bg:#1b3550; --green:#5cc28a; --green-ink:#7fd6a5; --green-bg:#173a29;
+  --amber:#f0b24a; --amber-bg:#3d2d10; --violet:#b9a4f2; --violet-bg:#2d2547; --teal:#56c4b2; --teal-bg:#123a35; --steel:#aab8c6; --navy:#9fc3ea; --rose:#f08aa8;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:var(--brand-fg)}
+header.top .wrap{padding-block:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
+h1{font-family:var(--f-display);font-size:20px;font-weight:700;margin:2px 0 0;text-wrap:balance;line-height:1.15}
+.stamp{text-align:right;font-size:11.5px;opacity:.85;white-space:nowrap}
+.stamp b{display:block;font-size:15px;font-family:var(--f-display);opacity:1}
+main{padding-block:16px 28px;display:flex;flex-direction:column;gap:18px}
+.pane{display:flex;flex-direction:column;gap:14px}
+.pane[hidden]{display:none}
+.pane .sub{margin-top:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:0 10px}
+.tabs button{font:inherit;font-size:13.5px;font-weight:600;color:var(--brand-fg);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:9px 4px;width:100%;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button[aria-selected="true"]{background:var(--brand-fg);color:#0f3b5f;border-color:var(--brand-fg)}
+.tabs button:focus-visible,.atalho:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (min-width:720px){.tabs{display:flex}.tabs button{padding:8px 18px;width:auto}}
+.atalhos{display:grid;gap:10px}
+@media (min-width:720px){.atalhos{grid-template-columns:1fr 1fr}}
+.atalho{font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.atalho b{font-family:var(--f-display);font-size:15px}
+.atalho b::after{content:" →";color:var(--muted)}
+.atalho span{color:var(--muted);font-size:12.5px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:-8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:10px 12px;min-width:0}
+.kpi .l{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.kpi .n{font-family:var(--f-display);font-size:28px;font-weight:700;color:var(--c);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+h2{font-family:var(--f-display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+:root[data-theme="dark"] h2{color:var(--steel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--steel)}}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.filters button:focus-visible,.fase summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.filters .ct{opacity:.7;font-weight:500;margin-left:4px}
+.list{display:grid;gap:8px}
+.casa{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"lt pill av" "bar bar bar" "meta meta meta";gap:6px 12px;align-items:center}
+.casa .lt{grid-area:lt}.casa .pillcell{grid-area:pill}.casa .bar{grid-area:bar}.casa .av{grid-area:av}.casa .meta{grid-area:meta}
+.casa .lt{font-family:var(--f-display);font-size:20px;font-weight:700;color:var(--brand);line-height:1}
+:root[data-theme="dark"] .casa .lt{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .casa .lt{color:var(--fg)}}
+.casa .lt .num{font-family:var(--f-body);font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.casa .lt small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:500;color:var(--muted);margin-top:3px}
+.bar{display:flex;align-items:center;gap:8px;min-width:0}
+.bar .t{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.bar .f{height:100%;border-radius:99px;background:var(--blue)}
+.bar .f.done{background:var(--green)}
+.bar b{font-size:13px;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.av{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.av.up{color:var(--green-ink)} .av.zero{color:var(--faint)}
+.av small{display:block;font-size:10px;font-weight:500;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.p-c{background:var(--green-bg);color:var(--green-ink)} .p-a{background:var(--blue-bg);color:var(--blue)} .p-d{background:var(--violet-bg);color:var(--violet)}
+.casa .meta{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;font-size:12.5px;color:var(--muted);min-width:0;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.casa .meta span.doc{min-width:0;flex:1 1 200px}
+.casa .meta b{color:var(--fg);font-weight:600}
+@media (min-width:900px){
+  .casa{grid-template-columns:140px 130px minmax(160px,1fr) 90px minmax(0,1.6fr);grid-template-areas:"lt pill bar av meta";padding:8px 14px}
+  .casa .meta{border:0;padding:0;margin:0}
+}
+.fases{display:grid;gap:10px}
+@media (min-width:900px){.fases{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.fase{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fase summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--c);color:#fff;font-weight:700;font-family:var(--f-display)}
+.fase summary::-webkit-details-marker{display:none}
+.fase summary .q{font-size:22px}
+.et{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13px}
+.et:first-of-type{border-top:0}
+.et .nm{font-weight:600;min-width:0}
+.et .ls{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:1px}
+.et .q{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--brand);font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .et .q{color:var(--fg)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .et .q{color:var(--fg)}}
+.et.zero{color:var(--faint)} .et.zero .nm{font-weight:400} .et.zero .q{color:var(--faint);font-size:13px}
+footer.src .esc{color:var(--fg);font-weight:500;margin-bottom:2px}
+footer.src{color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.empty{color:var(--muted);font-size:13px;padding:12px;background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* Estilo A — Executivo suave */
+header.top{background:linear-gradient(120deg,#0b2c47 0%,#0f3b5f 55%,#17507e 100%)}
+.kgrp{display:flex;flex-direction:column;gap:8px}
+.kh{font-family:var(--f-display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi{border:0;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--surface));box-shadow:0 1px 2px rgba(15,59,95,.08);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l ic" "n n" "s s";column-gap:8px;padding:12px 14px}
+.kpi .l{grid-area:l;font-size:12px;color:var(--fg)} .kpi .n{grid-area:n;font-size:32px} .kpi .s{grid-area:s}
+.kpi .ic{grid-area:ic;width:28px;height:28px;padding:5px;border-radius:8px;background:var(--c);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .kpi .ic{stroke:#0e1620}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kpi .ic{stroke:#0e1620}}
+.funil{background:var(--surface);border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(15,59,95,.08)}
+.fh{display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}.fh span{color:var(--muted);font-size:12px}
+.fb{display:flex;height:26px;border-radius:7px;overflow:hidden;gap:2px}.fb i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;font-size:12.5px;min-width:24px}
+:root[data-theme="dark"] .fb i{color:#0e1620}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fb i{color:#0e1620}}
+.fl{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}.fl em{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.atalho{box-shadow:0 1px 2px rgba(15,59,95,.08);border:0;border-left:5px solid var(--brand)}
+:root[data-theme="dark"] .atalho{border-left-color:var(--steel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .atalho{border-left-color:var(--steel)}}
+.casa{border:0;box-shadow:0 1px 2px rgba(15,59,95,.08);border-left:5px solid var(--sc,var(--line))}
+.casa.s-c{--sc:var(--green)} .casa.s-a{--sc:var(--blue)} .casa.s-d{--sc:var(--violet)}
+.fase{border:0;box-shadow:0 1px 3px rgba(15,59,95,.10);border-radius:12px}
+.fase summary{background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 78%,#000))}
+.filters button{box-shadow:0 1px 2px rgba(15,59,95,.06)}
+
+/* Cabeçalho e abas em sintonia com o painel */
+header.top{background:linear-gradient(120deg,#0b2c47 0%,#0f3b5f 55%,#17507e 100%);box-shadow:0 2px 10px -4px rgba(11,44,71,.45)}
+header.top::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#a33b5c 0 12.5%,#0f3b5f 12.5% 25%,#2e8b57 25% 37.5%,#b06a00 37.5% 50%,#1f6fb2 50% 62.5%,#5a3fa8 62.5% 75%,#0f7a6b 75% 87.5%,#5d6b7b 87.5% 100%)}
+header.top .eyebrow{color:#9fc3ea;opacity:1}
+header.top h1{font-size:22px;letter-spacing:-.01em}
+.stamp{opacity:1;color:#cfe0f1}.stamp b{color:#fff}
+.tabs{gap:4px;padding:4px;margin-bottom:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;width:auto}
+.tabs button{background:transparent;border:0;border-radius:9px;color:#cfe0f1;font-weight:600}
+.tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+.tabs button[aria-selected="true"]{background:#e9f1f9;color:#0f3b5f;border:0;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.tabwrap{padding-bottom:12px}.tabs{margin-bottom:0}
+@media (min-width:720px){.tabs{display:inline-flex}.tabs button{padding:7px 22px}}
+
+/* Cabeçalho claro (opção 3) com botões escuros */
+header.top,body::before{background:linear-gradient(180deg,#e3eef9 0%,#eff5fb 100%)}
+header.top{color:#0f3b5f;box-shadow:none;border-bottom:1px solid #d6e3f0}
+header.top .eyebrow{color:#4f7aa3}header.top h1{color:#0f3b5f}.stamp{color:#4f6f8f}.stamp b{color:#0f3b5f}
+.tabs{background:#d5e3f1;border:1px solid #c4d6e9}
+.tabs button{color:#0f3b5f;font-weight:600}
+.tabs button:hover{background:#c3d7ec;color:#0b2c47}
+.tabs button[aria-selected="true"]{background:#0f3b5f;color:#fff;box-shadow:0 2px 6px -2px rgba(15,59,95,.55)}
+:root[data-theme="dark"] header.top, :root[data-theme="dark"] body::before{background:linear-gradient(120deg,#0b2c47 0%,#123a5c 100%)}
+:root[data-theme="dark"] header.top{color:#fff;border-bottom:0}
+:root[data-theme="dark"] header.top .eyebrow{color:#9fc3ea}
+:root[data-theme="dark"] header.top h1{color:#fff}
+:root[data-theme="dark"] .stamp{color:#cfe0f1}
+:root[data-theme="dark"] .stamp b{color:#fff}
+:root[data-theme="dark"] .tabs{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+:root[data-theme="dark"] .tabs button{color:#cfe0f1}
+:root[data-theme="dark"] .tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{background:#9fc3ea;color:#0b2c47}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) header.top, :root:not([data-theme="light"]) body::before{background:linear-gradient(120deg,#0b2c47 0%,#123a5c 100%)}
+:root:not([data-theme="light"]) header.top{color:#fff;border-bottom:0}
+:root:not([data-theme="light"]) header.top .eyebrow{color:#9fc3ea}
+:root:not([data-theme="light"]) header.top h1{color:#fff}
+:root:not([data-theme="light"]) .stamp{color:#cfe0f1}
+:root:not([data-theme="light"]) .stamp b{color:#fff}
+:root:not([data-theme="light"]) .tabs{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+:root:not([data-theme="light"]) .tabs button{color:#cfe0f1}
+:root:not([data-theme="light"]) .tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{background:#9fc3ea;color:#0b2c47}
+}
+
+/* Fotos das casas */
+.casa.temfoto{cursor:pointer}
+.casa.temfoto:hover{box-shadow:0 2px 8px rgba(15,59,95,.16)}
+.fotochip{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:600;color:var(--blue);background:var(--blue-bg);border:0;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.fotochip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fotochip:focus-visible,.fdlg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+dialog.fdlg{border:0;padding:0;border-radius:14px;width:min(560px,94vw);max-height:94vh;background:var(--surface);color:var(--fg);box-shadow:0 20px 50px -12px rgba(0,0,0,.5);overflow:hidden}
+dialog.fdlg::backdrop{background:rgba(8,20,32,.72)}
+.fdlg .fhd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fdlg .fhd b{font-family:var(--f-display);font-size:17px;color:var(--fg)}
+.fdlg .fhd span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.fdlg .x{font:inherit;font-size:20px;line-height:1;width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-2);color:var(--fg);cursor:pointer}
+.fdlg .fimg{position:relative;background:#0b1622;display:flex;align-items:center;justify-content:center}
+.fdlg .fimg{height:min(62vh,520px)}
+.fdlg .fimg img{display:block;width:100%;height:100%;object-fit:contain}
+.fdlg .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#0f3b5f;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fdlg .nav[disabled]{opacity:0;pointer-events:none}
+.fdlg .ant{left:10px}.fdlg .prox{right:10px}
+.fdlg .fcap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 14px 4px;font-size:13px}
+.fdlg .fcap b{font-size:14px}.fdlg .fcap span{color:var(--muted);font-size:12px}
+.fdlg .semanas{display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px 14px}
+.fdlg .semanas[hidden]{display:none}
+.fdlg .semanas button{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 10px;cursor:pointer}
+.fdlg .semanas button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+</style>
+</head>
+<body>
+
+<script type="application/json" id="dados">
+{
+ "dataBase": "27/11/2026",
+ "sincronizadoEm": "02/12/2026 às 13:59",
+ "escopo": "Controle de 22 casas (giros 4 a 6) · 13 casas já entregues este ano (giros 1 a 3), que não compõem o relatório",
+ "observacao": "",
+ "comparadoCom": "27/11/2026",
+ "referencia": {
+  "data": "27/11/2026",
+  "valores": {
+   "531": 97.0,
+   "527": 96.0,
+   "525": 82.8,
+   "511": 46.0,
+   "509": 33.0,
+   "505": 29.3,
+   "501": 28.0,
+   "503": 28.0,
+   "510": 9.3,
+   "512": 9.3,
+   "504": 8.0,
+   "506": 8.0
+  }
+ },
+ "kpis": [
+  {
+   "l": "Casas entregues",
+   "n": "13",
+   "s": "de 35 casas · giros 1 a 3",
+   "c": "rose"
+  },
+  {
+   "l": "Casas em andamento",
+   "n": "11",
+   "s": "média de 34%",
+   "c": "navy"
+  },
+  {
+   "l": "Casas concluídas",
+   "n": "4",
+   "s": "de 22 casas · giros 4 a 6",
+   "c": "green"
+  },
+  {
+   "l": "Habite-se",
+   "n": "4",
+   "s": "1 em trâmite · 3 emitidos",
+   "c": "amber"
+  },
+  {
+   "l": "Engenharia Caixa",
+   "n": "1",
+   "s": "1 em avaliação · 0 concluídas",
+   "c": "blue"
+  },
+  {
+   "l": "RN + Moradia (CEHAB)",
+   "n": "2",
+   "s": "2 em análise · 0 aprovados",
+   "c": "violet"
+  },
+  {
+   "l": "Financiamento Caixa",
+   "n": "0",
+   "s": "0 em conformidade · 0 aguardando crédito",
+   "c": "teal"
+  },
+  {
+   "l": "Registro e alvará",
+   "n": "7",
+   "s": "573, 575, 577, 579, 581, 582, 583",
+   "c": "steel"
+  }
+ ],
+ "casas": [
+  {
+   "lote": "547",
+   "num": "282",
+   "giro": 4,
+   "sit": "Concluída",
+   "pct": 100.0,
+   "av": null,
+   "doc": "Protocolar processo na CEHAB"
+  },
+  {
+   "lote": "551",
+   "num": "262",
+   "giro": 4,
+   "sit": "Concluída",
+   "pct": 100.0,
+   "av": null,
+   "doc": "Protocolar processo na CEHAB"
+  },
+  {
+   "lote": "545",
+   "num": "292",
+   "giro": 4,
+   "sit": "Concluída",
+   "pct": 100.0,
+   "av": null,
+   "doc": "Em avaliação da engenharia CEF"
+  },
+  {
+   "lote": "531",
+   "num": "275",
+   "giro": 4,
+   "sit": "Concluída",
+   "pct": 100.0,
+   "av": null,
+   "doc": "Aguardando liberação do Habite-se (Secretaria)"
+  },
+  {
+   "lote": "527",
+   "num": "255",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 96.0,
+   "av": 0.0,
+   "tipo": "em execução",
+   "doc": "instalações elétricas"
+  },
+  {
+   "lote": "525",
+   "num": "245",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 82.8,
+   "av": 0.0,
+   "tipo": "em execução",
+   "doc": "instalações hidrossanitárias, instalações elétricas, revestimento, esquadrias, pintura"
+  },
+  {
+   "lote": "511",
+   "num": "175",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 46.0,
+   "av": 0.0,
+   "tipo": "concluídas",
+   "doc": "cobertura, muros, calçadas e portão"
+  },
+  {
+   "lote": "509",
+   "num": "165",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 33.0,
+   "av": 0.0,
+   "tipo": "concluídas",
+   "doc": "estrutura de paredes e laje, complementos estruturais"
+  },
+  {
+   "lote": "505",
+   "num": "145",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 29.3,
+   "av": 0.0,
+   "tipo": "em execução",
+   "doc": "muros, calçadas e portão"
+  },
+  {
+   "lote": "501",
+   "num": "1690",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 28.0,
+   "av": 0.0,
+   "tipo": "concluídas",
+   "doc": "fundação e radier, estrutura de paredes e laje"
+  },
+  {
+   "lote": "503",
+   "num": "135",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 28.0,
+   "av": 0.0,
+   "tipo": "concluídas",
+   "doc": "fundação e radier, estrutura de paredes e laje"
+  },
+  {
+   "lote": "510",
+   "num": "154",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 9.3,
+   "av": 0.0,
+   "tipo": "em execução",
+   "doc": "muros, calçadas e portão"
+  },
+  {
+   "lote": "512",
+   "num": "164",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 9.3,
+   "av": 0.0,
+   "tipo": "em execução",
+   "doc": "muros, calçadas e portão"
+  },
+  {
+   "lote": "504",
+   "num": "124",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 8.0,
+   "av": 0.0,
+   "tipo": "concluídas",
+   "doc": "fundação e radier"
+  },
+  {
+   "lote": "506",
+   "num": "134",
+   "giro": 5,
+   "sit": "Em andamento",
+   "pct": 8.0,
+   "av": 0.0,
+   "tipo": "concluídas",
+   "doc": "fundação e radier"
+  },
+  {
+   "lote": "573",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Registrar lote na Nova Era"
+  },
+  {
+   "lote": "575",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Solicitar alvará"
+  },
+  {
+   "lote": "577",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Registrar lote na Nova Era"
+  },
+  {
+   "lote": "579",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Registrar lote na Nova Era"
+  },
+  {
+   "lote": "581",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Registrar lote na Nova Era"
+  },
+  {
+   "lote": "582",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Registrar lote na Nova Era"
+  },
+  {
+   "lote": "583",
+   "giro": 6,
+   "sit": "Fase documental",
+   "pct": 0.0,
+   "av": null,
+   "doc": "Registrar lote na Nova Era"
+  }
+ ],
+ "fases": [
+  {
+   "nome": "Registro e alvará",
+   "c": "steel",
+   "etapas": [
+    [
+     "Registrar lote na Nova Era",
+     "573, 577, 579, 581, 582, 583"
+    ],
+    [
+     "Aguardando registro do lote na Nova Era (cartório)",
+     ""
+    ],
+    [
+     "Solicitar alvará",
+     "575"
+    ],
+    [
+     "Aguardando emissão do alvará (Prefeitura)",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "Habite-se",
+   "c": "amber",
+   "etapas": [
+    [
+     "Obra concluída – solicitar Habite-se",
+     ""
+    ],
+    [
+     "Aguardando liberação do Habite-se (Secretaria)",
+     "531"
+    ],
+    [
+     "Habite-se emitido – protocolar registro",
+     ""
+    ],
+    [
+     "Aguardando registro do Habite-se",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "Engenharia Caixa",
+   "c": "blue",
+   "etapas": [
+    [
+     "Habite-se registrado – solicitar engenharia CEF",
+     ""
+    ],
+    [
+     "Em avaliação da engenharia CEF",
+     "545"
+    ],
+    [
+     "Avaliação concluída",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "RN + Moradia (CEHAB)",
+   "c": "violet",
+   "etapas": [
+    [
+     "Protocolar processo na CEHAB",
+     "547, 551"
+    ],
+    [
+     "Aguardando aprovação CEHAB",
+     ""
+    ],
+    [
+     "Aprovado CEHAB – seguir com a Caixa",
+     ""
+    ],
+    [
+     "Emitir nota avulsa",
+     ""
+    ],
+    [
+     "Aguardando liberação SEFAZ",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "Financiamento Caixa",
+   "c": "teal",
+   "etapas": [
+    [
+     "Aguardando conformidade",
+     ""
+    ],
+    [
+     "Aguardando assinatura do contrato CEF",
+     ""
+    ],
+    [
+     "Aguardando protocolo do registro do contrato",
+     ""
+    ],
+    [
+     "Aguardando registro do contrato (cartório)",
+     ""
+    ],
+    [
+     "Aguardando crédito na conta",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "Entrega",
+   "c": "green",
+   "etapas": [
+    [
+     "Crédito recebido – entregar chaves",
+     ""
+    ],
+    [
+     "Subsídio estadual liberado (RN + Moradia)",
+     ""
+    ],
+    [
+     "Chaves entregues",
+     ""
+    ]
+   ]
+  }
+ ],
+ "fotos": {
+  "545": [
+   {
+    "data": "16/10/2026",
+    "img": [
+     "fotos/545_2026-10-16.jpg",
+     "fotos/545_2026-10-16_2.jpg"
+    ]
+   }
+  ],
+  "547": [
+   {
+    "data": "09/10/2026",
+    "img": [
+     "fotos/547_2026-10-09.jpg",
+     "fotos/547_2026-10-09_2.jpg"
+    ]
+   }
+  ],
+  "551": [
+   {
+    "data": "09/10/2026",
+    "img": [
+     "fotos/551_2026-10-09.jpg",
+     "fotos/551_2026-10-09_2.jpg"
+    ]
+   }
+  ]
+ }
+}
+</script>
+
+<header class="top"><div class="wrap">
+  <div><div class="eyebrow">Habitax · Casas e Documentação</div><h1>Casas Nova Era</h1></div>
+  <div class="stamp">Data-base<b id="dataBase">—</b></div>
+</div>
+<div class="wrap tabwrap"><nav class="tabs" role="tablist" aria-label="Seções">
+  <button type="button" role="tab" id="t-painel" data-tab="painel">Painel</button>
+  <button type="button" role="tab" id="t-obras" data-tab="obras">Casas</button>
+  <button type="button" role="tab" id="t-documentacao" data-tab="documentacao">Documentos</button>
+</nav></div></header>
+
+<main class="wrap">
+  <section class="pane" data-pane="painel" aria-labelledby="t-painel">
+    <div class="kpis" id="kpis" aria-label="Indicadores"></div>
+    <div class="kgrp"><div class="kh">Acesso rápido</div><div class="atalhos">
+      <button type="button" class="atalho" data-go="obras"><b>Acompanhamento das casas</b><span id="resObras"></span></button>
+      <button type="button" class="atalho" data-go="documentacao"><b>Documentação e entrega</b><span id="resDoc"></span></button>
+    </div></div>
+  </section>
+
+  <section class="pane" data-pane="obras" aria-labelledby="t-obras">
+    <h2 id="h-obras">Andamento das casas</h2>
+    <div class="filters" id="filtros" role="group" aria-label="Filtrar casas"></div>
+    <div class="list" id="lista"></div>
+  </section>
+
+  <section class="pane" data-pane="documentacao" aria-labelledby="t-documentacao">
+    <h2 id="h-doc">Registro, Habite-se, CEF e entrega</h2>
+    <div class="fases" id="fases"></div>
+  </section>
+
+  <footer class="src">
+    <span id="escopo" class="esc"></span>
+    <span id="fonte"></span>
+    <span>Fonte: planilha de controle semanal (abas Obra e Documentação).</span>
+  </footer>
+</main>
+<dialog class="fdlg" id="fdlg" aria-labelledby="ftit">
+  <div class="fhd"><div><b id="ftit"></b><span id="fsub"></span></div><button type="button" class="x" id="ffechar" aria-label="Fechar">×</button></div>
+  <div class="fimg"><img id="fimg" alt=""><button type="button" class="nav ant" id="fant" aria-label="Foto anterior">‹</button><button type="button" class="nav prox" id="fprox" aria-label="Próxima foto">›</button></div>
+  <div class="fcap"><b id="fdata"></b><span id="fpos"></span></div>
+  <div class="semanas" id="fsem" role="group" aria-label="Semanas"></div>
+</dialog>
+
+
+<script>
+(function(){
+  var D;
+  try { D = JSON.parse(document.getElementById('dados').textContent); } catch(e){ D = null; }
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function br(v){ return Number(v).toFixed(1).replace('.', ','); }
+  var CORES={blue:'--blue',green:'--green',amber:'--amber',violet:'--violet',teal:'--teal',steel:'--steel',navy:'--navy',rose:'--rose'};
+  if(!D){ document.getElementById('lista').appendChild(el('div','empty','Não foi possível carregar os dados desta semana.')); return; }
+
+  document.getElementById('dataBase').textContent = D.dataBase;
+  document.getElementById('escopo').textContent = D.escopo + (D.observacao ? ' · ' + D.observacao : '');
+  document.getElementById('fonte').textContent = 'Avanço na semana: comparação com o relatório de ' + (D.comparadoCom || D.referencia.data) + '. Dados da planilha lidos em ' + D.sincronizadoEm + '.';
+
+  var K=document.getElementById('kpis');
+  D.kpis.forEach(function(k){
+    var d=el('div','kpi'); d.style.setProperty('--c','var('+(CORES[k.c]||'--blue')+')');
+    d.appendChild(el('div','l',k.l)); d.appendChild(el('div','n',k.n)); d.appendChild(el('div','s',k.s));
+    K.appendChild(d);
+  });
+
+
+  // ícones, grupos e barra de situação (estilo A)
+  (function(){
+    var ICON={'Casas entregues':'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z','Casas em andamento':'M2 20h20M5 20V9l7-5 7 5v11M9 13h6','Casas concluídas':'M20 6L9 17l-5-5','Habite-se':'M7 3h8l4 4v14H7zM15 3v4h4M10 13h6M10 17h6','Engenharia Caixa':'M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5','Registro e alvará':'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3','RN + Moradia (CEHAB)':'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Financiamento Caixa':'M3 7h18v12H3zM3 11h18M7 15h3'};
+    var NS='http://www.w3.org/2000/svg', cards=[].slice.call(K.children);
+    cards.forEach(function(c){ var d=ICON[c.querySelector('.l').textContent]; if(!d) return; var s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('class','ic'); s.setAttribute('aria-hidden','true'); var pa=document.createElementNS(NS,'path'); pa.setAttribute('d',d); s.appendChild(pa); c.insertBefore(s,c.firstChild); });
+    function grupo(tit, lista){ var g=el('div','kgrp'); g.appendChild(el('div','kh',tit)); var k=el('div','kpis'); lista.forEach(function(c){k.appendChild(c);}); g.appendChild(k); K.parentNode.insertBefore(g,K); }
+    if(cards.length===8){ grupo('Obras e entregas', cards.slice(0,4)); grupo('Documentação', cards.slice(4)); K.remove(); }
+    var n={c:0,a:0,d:0}; D.casas.forEach(function(c){ if(c.sit==='Concluída') n.c++; else if(c.sit==='Em andamento') n.a++; else n.d++; });
+    var med=''; D.kpis.forEach(function(k){ if(/andamento/i.test(k.l)) med=k.s.replace(/^média de\s*/,''); });
+    var f=el('div','funil'), fh=el('div','fh'); fh.appendChild(el('b',null,'Situação das '+D.casas.length+' casas')); f.appendChild(fh);
+    var fb=el('div','fb'), fl=el('div','fl');
+    [[n.c,'--green','Concluídas'],[n.a,'--blue','Em andamento'],[n.d,'--violet','Fase documental']].forEach(function(x){
+      if(x[0]>0){ var i=el('i',null,String(x[0])); i.style.flex=x[0]; i.style.background='var('+x[1]+')'; fb.appendChild(i); }
+      var sp=el('span'); var em=el('em'); em.style.background='var('+x[1]+')'; sp.appendChild(em); sp.appendChild(document.createTextNode(x[2])); fl.appendChild(sp);
+    });
+    f.appendChild(fb); f.appendChild(fl);
+    var pn=document.querySelector('[data-pane="painel"]'); pn.insertBefore(f, pn.firstChild);
+  })();
+
+  // ---- fotos por lote (histórico semanal)
+  var FOTOS=D.fotos||{};
+  function dnum(s){ var p=String(s).split('/'); return (+p[2])*10000+(+p[1])*100+(+p[0]); }
+  function fotosDe(l){
+    var sem=(FOTOS[l]||[]).slice().sort(function(a,b){ return dnum(a.data)-dnum(b.data); }), arr=[];
+    sem.forEach(function(s){ (s.img||[]).forEach(function(u,i){ arr.push({u:u,d:s.data,i:i+1,n:s.img.length}); }); });
+    return arr;
+  }
+  var FD=document.getElementById('fdlg'), fl=[], fi=0;
+  function mostraFoto(){
+    var f=fl[fi]; var im=document.getElementById('fimg'); im.src=f.u; im.alt='Foto de '+f.d;
+    document.getElementById('fdata').textContent='Foto de '+f.d+(f.n>1?' ('+f.i+'/'+f.n+')':'');
+    document.getElementById('fpos').textContent= fl.length>1 ? (fi+1)+' de '+fl.length : '';
+    document.getElementById('fant').disabled = fi===0; document.getElementById('fprox').disabled = fi===fl.length-1;
+    var S=document.getElementById('fsem'); S.textContent=''; var vistas={};
+    fl.forEach(function(x,k){ if(vistas[x.d]) return; vistas[x.d]=1; var b=el('button',null,x.d); b.type='button'; b.setAttribute('aria-pressed',String(x.d===f.d)); b.addEventListener('click',function(){ fi=k; mostraFoto(); }); S.appendChild(b); });
+    S.hidden = Object.keys(vistas).length<2;
+  }
+  function abreFotos(c){
+    fl=fotosDe(c.lote); if(!fl.length) return; var ult=fl[fl.length-1].d; fi=0; for(var k=0;k<fl.length;k++){ if(fl[k].d===ult){ fi=k; break; } }
+    document.getElementById('ftit').textContent='Lote '+c.lote+(c.num?' · nº '+c.num:'');
+    document.getElementById('fsub').textContent=c.sit+' · '+br(c.pct)+'%'+(c.tipo? ' · '+c.doc : '');
+    mostraFoto();
+    if(FD.showModal) FD.showModal(); else FD.setAttribute('open','');
+  }
+  document.getElementById('ffechar').addEventListener('click',function(){ FD.close ? FD.close() : FD.removeAttribute('open'); });
+  FD.addEventListener('click',function(e){ if(e.target===FD) FD.close(); });
+  document.getElementById('fant').addEventListener('click',function(){ if(fi>0){ fi--; mostraFoto(); } });
+  document.getElementById('fprox').addEventListener('click',function(){ if(fi<fl.length-1){ fi++; mostraFoto(); } });
+  FD.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'&&fi>0){fi--;mostraFoto();} if(e.key==='ArrowRight'&&fi<fl.length-1){fi++;mostraFoto();} });
+  var tx=null; var FI=document.querySelector('.fdlg .fimg');
+  FI.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  FI.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; tx=null; if(dx>40&&fi>0){fi--;mostraFoto();} else if(dx<-40&&fi<fl.length-1){fi++;mostraFoto();} });
+  var grupos=[['Todas',null],['Em andamento','Em andamento'],['Concluídas','Concluída'],['Fase documental','Fase documental']];
+  var atual=null; try{ atual = localStorage.getItem('filtroObras') || null; if(atual==='null') atual=null; }catch(e){}
+  var F=document.getElementById('filtros');
+  function desenhaFiltros(){
+    F.textContent='';
+    grupos.forEach(function(g){
+      var n = D.casas.filter(function(c){ return !g[1] || c.sit===g[1]; }).length;
+      var b=el('button'); b.type='button'; b.setAttribute('aria-pressed', String(atual===g[1]));
+      b.appendChild(document.createTextNode(g[0])); b.appendChild(el('span','ct',String(n)));
+      b.addEventListener('click', function(){ atual=g[1]; try{ localStorage.setItem('filtroObras', String(g[1])); }catch(e){} desenhaFiltros(); desenhaLista(); });
+      F.appendChild(b);
+    });
+  }
+  var L=document.getElementById('lista');
+  function desenhaLista(){
+    L.textContent='';
+    D.casas.filter(function(c){ return !atual || c.sit===atual; }).forEach(function(c){
+      var card=el('article','casa '+(c.sit==='Concluída'?'s-c':c.sit==='Em andamento'?'s-a':'s-d'));
+      var lt=el('div','lt',c.lote); if(c.num){ lt.appendChild(el('span','num',' · nº '+c.num)); } lt.appendChild(el('small',null,'Lote · Giro '+c.giro)); card.appendChild(lt);
+      var pc=el('div','pillcell'); pc.appendChild(el('span','pill '+(c.sit==='Concluída'?'p-c':c.sit==='Em andamento'?'p-a':'p-d'), c.sit)); card.appendChild(pc);
+      var bar=el('div','bar'); var t=el('div','t'); var f=el('div','f'+(c.pct>=100?' done':'')); f.style.width=Math.max(0,Math.min(100,c.pct))+'%'; t.appendChild(f); bar.appendChild(t); bar.appendChild(el('b',null,br(c.pct)+'%')); card.appendChild(bar);
+      var av;
+      if(c.av===null || c.av===undefined){ av=el('div','av zero','–'); }
+      else { var v=Math.max(0,c.av); av=el('div','av '+(v>0?'up':'zero'), (v>0?'+':'')+br(v)+'%'); }
+      av.appendChild(el('small',null,'na semana')); card.appendChild(av);
+      var m=el('div','meta'); var doc=el('span','doc');
+      if(c.tipo){ var b=el('b',null,'Em obra · '+c.tipo+': '); doc.appendChild(b); doc.appendChild(document.createTextNode(c.doc)); }
+      else { var b2=el('b',null,c.doc); doc.appendChild(b2); }
+      m.appendChild(doc);
+      var fl=fotosDe(c.lote);
+      if(fl.length){
+        var ch=el('button','fotochip'); ch.type='button'; ch.setAttribute('aria-label','Ver fotos do lote '+c.lote);
+        ch.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+        ch.appendChild(document.createTextNode('Fotos · '+fl[fl.length-1].d.slice(0,5)));
+        m.appendChild(ch); card.classList.add('temfoto');
+        card.addEventListener('click', function(){ abreFotos(c); });
+      }
+      card.appendChild(m);
+      L.appendChild(card);
+    });
+  }
+  desenhaFiltros(); desenhaLista();
+  var emAnd=D.casas.filter(function(c){return c.sit==='Em andamento';});
+  var avSem=emAnd.filter(function(c){return c.av>0;}).length;
+  document.getElementById('resObras').textContent = D.casas.length+' casas · '+emAnd.length+' em andamento · '+avSem+' avançaram nesta semana';
+  var emDoc=0; D.fases.forEach(function(fa){ fa.etapas.forEach(function(e){ if(e[1]) emDoc+=e[1].split(',').length; }); });
+  document.getElementById('resDoc').textContent = emDoc+' casas em etapas de registro, Habite-se, CEF ou entrega';
+
+  var FS=document.getElementById('fases');
+  D.fases.forEach(function(fa){
+    var total=0; fa.etapas.forEach(function(e){ if(e[1]) total+=e[1].split(',').length; });
+    var d=el('details','fase'); d.open = total>0 || window.matchMedia('(min-width:900px)').matches;
+    d.style.setProperty('--c','var('+(CORES[fa.c]||'--steel')+')');
+    var s=el('summary'); s.appendChild(el('span',null,fa.nome)); s.appendChild(el('span','q',String(total))); d.appendChild(s);
+    fa.etapas.forEach(function(e){
+      var n = e[1] ? e[1].split(',').length : 0;
+      var r=el('div','et'+(n?'':' zero')); var nm=el('span','nm',e[0]); if(n) nm.appendChild(el('span','ls','Lotes '+e[1]));
+      r.appendChild(nm); r.appendChild(el('span','q', n? String(n) : '–')); d.appendChild(r);
+    });
+    FS.appendChild(d);
+  });
+
+  var ABAS=['painel','obras','documentacao'];
+  function mostra(nome, rolar){
+    if(ABAS.indexOf(nome)<0) nome='painel';
+    document.querySelectorAll('.pane').forEach(function(p){ p.hidden = p.getAttribute('data-pane')!==nome; });
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('data-tab')===nome)); });
+    if(rolar) window.scrollTo(0,0);
+  }
+  function vai(nome){ if(location.hash!=='#'+nome){ location.hash=nome; } else { mostra(nome,true); } }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ vai(b.getAttribute('data-tab')); }); });
+  document.querySelectorAll('.atalho').forEach(function(b){ b.addEventListener('click', function(){ vai(b.getAttribute('data-go')); }); });
+  window.addEventListener('hashchange', function(){ mostra(location.hash.slice(1), true); });
+  mostra(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
